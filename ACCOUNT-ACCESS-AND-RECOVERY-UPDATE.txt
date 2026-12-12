@@ -1,0 +1,13 @@
+RUIKS ACCOUNT ACCESS AND RECOVERY
+
+- Registration is available for Student, Faculty and Guest only. No email, SMS or OTP verification is used.
+- Every new account records a date of birth.
+- Guest account identity: registered mobile number + date of birth.
+- Faculty account identity: registered mobile number + department + date of birth.
+- Student account identity: registered mobile number + department + roll number + date of birth.
+- Password recovery compares these details with the existing account before updating the password.
+- Passwords must contain at least 10 characters.
+- Indian mobile numbers are normalized to their final 10 digits, so +91XXXXXXXXXX and XXXXXXXXXX are treated as the same number.
+- Existing accounts created before this update have no date of birth unless it is populated in the database. Those accounts must have their correct date_of_birth value populated before date-of-birth recovery can work.
+- HOD is not offered as a login role. Admin remains a sign-in-only role.
+- The IKS side navigation includes Notices and no longer includes the AI Assistant shortcut.
