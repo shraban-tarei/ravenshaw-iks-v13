@@ -11,6 +11,7 @@ const mysql = require('mysql2/promise');
 const multer = require('multer');
 const cloudinary = require('cloudinary').v2;
 const path = require('path');
+const crypto = require('crypto');
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -151,6 +152,13 @@ cloudinary.config({
     api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
+// Remove the unsupported fl_inline transformation from legacy Cloudinary PDF URLs.
+// This also repairs URLs already saved in the posts table when API responses are sent.
+function cleanCloudinaryDeliveryUrl(value) {
+    if (typeof value !== 'string' || !value) return value;
+    return value.replace(/\/fl_inline\//gi, '/').replace(/\bfl_inline,?/gi, '');
+}
+
 const acceptedUploadTypes = new Set([
     'image/jpeg',
     'image/png',
@@ -191,9 +199,13 @@ async function cloudUpload(file, folder) {
     // Upload the Multer memory buffer as a stream. This avoids building a large
     // base64 data URI in memory and works for profile photos and other media.
     return new Promise((resolve, reject) => {
+        // Store PDFs as Cloudinary image assets. Do not add the unsupported
+        // fl_inline transformation; the browser should receive the plain PDF URL.
+        // Other media continues to use automatic resource-type detection.
+        const resourceType = file.mimetype === 'application/pdf' ? 'image' : 'auto';
         const stream = cloudinary.uploader.upload_stream({
             folder: `ravenshaw-iks/${folder}`,
-            resource_type: 'auto'
+            resource_type: resourceType
         }, (error, result) => {
             if (error) return reject(error);
             if (!result || !result.secure_url) {
@@ -718,19 +730,54 @@ app.get('/api/posts', optionalAuth, asyncRoute(async (req, res) => {
             p.id, p.kind, p.category, p.title, p.body,
             p.media_url, p.created_at,
             u.full_name AS author,
+            (SELECT COUNT(*) FROM post_views v WHERE v.post_id = p.id) AS views,
             (SELECT COUNT(*) FROM post_reactions x
              WHERE x.post_id = p.id) AS likes,
             (SELECT COUNT(*) FROM comments c
              WHERE c.post_id = p.id) AS comments
         FROM posts p
         JOIN users u ON u.id = p.admin_id
-        ${kind ? 'WHERE p.kind = ?' : homeOnly ? "WHERE p.kind <> 'notice'" : ''}
+        ${kind ? (kind === 'notice' ? "WHERE p.kind IN ('notice', 'photo', 'pdf')" : 'WHERE p.kind = ?') : homeOnly ? "WHERE p.kind NOT IN ('notice', 'photo', 'pdf')" : ''}
         ORDER BY p.created_at DESC
         LIMIT 100
     `;
 
-    const [rows] = await db.execute(sql, kind ? [kind] : []);
-    res.json(rows);
+    const [rows] = await db.execute(sql, kind && kind !== 'notice' ? [kind] : []);
+    res.json(rows.map(row => ({ ...row, media_url: cleanCloudinaryDeliveryUrl(row.media_url) })));
+}));
+
+// Count one view per signed-in account, or per browser visitor for guests.
+// The unique key in post_views makes retries and repeated scroll events idempotent.
+app.post('/api/posts/:id/view', optionalAuth, asyncRoute(async (req, res) => {
+    const postId = Number(req.params.id);
+    if (!Number.isSafeInteger(postId) || postId < 1) {
+        return res.status(400).json({ error: 'Invalid post.' });
+    }
+
+    const [postRows] = await db.execute('SELECT id FROM posts WHERE id = ? LIMIT 1', [postId]);
+    if (!postRows.length) return res.status(404).json({ error: 'Post not found.' });
+
+    let viewerIdentity;
+    if (req.user && req.user.id) {
+        viewerIdentity = `user:${req.user.id}`;
+    } else {
+        const visitorKey = String((req.body && req.body.visitorKey) || '');
+        if (!/^[a-f0-9]{32,128}$/i.test(visitorKey)) {
+            return res.status(400).json({ error: 'A valid browser visitor key is required.' });
+        }
+        viewerIdentity = `visitor:${visitorKey.toLowerCase()}`;
+    }
+    const viewerHash = crypto.createHash('sha256').update(viewerIdentity).digest('hex');
+
+    await db.execute(
+        `INSERT IGNORE INTO post_views (post_id, viewer_key_hash, user_id)
+         VALUES (?, ?, ?)`,
+        [postId, viewerHash, req.user && req.user.id ? req.user.id : null]
+    );
+    const [countRows] = await db.execute(
+        'SELECT COUNT(*) AS views FROM post_views WHERE post_id = ?', [postId]
+    );
+    res.json({ views: Number(countRows[0].views) || 0 });
 }));
 
 app.post(
@@ -774,7 +821,7 @@ app.post(
 
         if (req.file) {
             const file = await cloudUpload(req.file, kind);
-            url = file.secure_url;
+            url = cleanCloudinaryDeliveryUrl(file.secure_url);
         }
 
         const [result] = await db.execute(
@@ -794,6 +841,73 @@ app.post(
         res.status(201).json({ id: result.insertId });
     })
 );
+
+// Admin-only media library: manage every IKS photo, video, notice and PDF.
+app.get('/api/admin/posts', auth, only('admin'), asyncRoute(async (req, res) => {
+    const [rows] = await db.execute(
+        `SELECT p.id, p.kind, p.category, p.title, p.body, p.media_url,
+                p.created_at, u.full_name AS author,
+                (SELECT COUNT(*) FROM post_views v WHERE v.post_id = p.id) AS views
+         FROM posts p
+         LEFT JOIN users u ON u.id = p.admin_id
+         ORDER BY p.created_at DESC
+         LIMIT 500`
+    );
+    res.json(rows.map(row => ({ ...row, media_url: cleanCloudinaryDeliveryUrl(row.media_url) })));
+}));
+
+app.put('/api/admin/posts/:id', auth, only('admin'), upload.single('file'), asyncRoute(async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isSafeInteger(id) || id < 1) {
+        return res.status(400).json({ error: 'Invalid media item.' });
+    }
+    const title = String(req.body.title || '').trim();
+    const body = String(req.body.body || '').trim();
+    const category = String(req.body.category || '').trim().slice(0, 80);
+    if (!title || title.length > 200 || body.length > 5000) {
+        return res.status(400).json({ error: 'Enter a title (maximum 200 characters) and description (maximum 5000 characters).' });
+    }
+    const [existing] = await db.execute(
+        'SELECT id, kind FROM posts WHERE id = ? LIMIT 1', [id]
+    );
+    if (!existing.length) return res.status(404).json({ error: 'Media item not found.' });
+
+    let mediaUrl = null;
+    if (req.file) {
+        const mime = req.file.mimetype;
+        const kind = existing[0].kind;
+        const valid = kind === 'photo' ? mime.startsWith('image/') :
+            kind === 'video' ? mime.startsWith('video/') :
+            kind === 'pdf' ? mime === 'application/pdf' :
+            (mime.startsWith('image/') || mime.startsWith('video/') || mime === 'application/pdf');
+        if (!valid) return res.status(400).json({ error: 'Replacement file type does not match this media item.' });
+        const uploaded = await cloudUpload(req.file, kind);
+        mediaUrl = cleanCloudinaryDeliveryUrl(uploaded.secure_url);
+    }
+
+    if (mediaUrl) {
+        await db.execute(
+            'UPDATE posts SET title = ?, body = ?, category = ?, media_url = ? WHERE id = ?',
+            [title, body || null, category || null, mediaUrl, id]
+        );
+    } else {
+        await db.execute(
+            'UPDATE posts SET title = ?, body = ?, category = ? WHERE id = ?',
+            [title, body || null, category || null, id]
+        );
+    }
+    res.json({ message: 'Media item updated successfully.' });
+}));
+
+app.delete('/api/admin/posts/:id', auth, only('admin'), asyncRoute(async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isSafeInteger(id) || id < 1) {
+        return res.status(400).json({ error: 'Invalid media item.' });
+    }
+    const [result] = await db.execute('DELETE FROM posts WHERE id = ?', [id]);
+    if (!result.affectedRows) return res.status(404).json({ error: 'Media item not found.' });
+    res.json({ message: 'Media item removed from the portal.' });
+}));
 
 app.post('/api/posts/:id/like', auth, asyncRoute(async (req, res) => {
     const postId = Number(req.params.id);
@@ -949,6 +1063,76 @@ app.post('/api/exams', auth, only('admin', 'faculty'), asyncRoute(async (req, re
     } finally {
         connection.release();
     }
+}));
+
+// Admin exam management. Exams with attempts are locked to preserve submitted results.
+app.get('/api/admin/exams', auth, only('admin'), asyncRoute(async (req, res) => {
+    const [rows] = await db.execute(
+        `SELECT e.id, e.title, e.instructions, e.starts_at, e.ends_at,
+                e.duration_minutes, e.marks_correct, e.marks_wrong, e.status,
+                (SELECT COUNT(*) FROM exam_attempts a WHERE a.exam_id = e.id) AS attempts,
+                (SELECT COUNT(*) FROM exam_questions q WHERE q.exam_id = e.id) AS question_count
+         FROM exams e ORDER BY e.starts_at DESC LIMIT 300`
+    );
+    for (const exam of rows) {
+        const [questions] = await db.execute(
+            `SELECT question_text AS question, option_a AS A, option_b AS B,
+                    option_c AS C, option_d AS D, correct_option AS answer
+             FROM exam_questions WHERE exam_id = ? ORDER BY id`, [exam.id]
+        );
+        exam.questions = questions;
+    }
+    res.json(rows);
+}));
+
+app.put('/api/admin/exams/:id', auth, only('admin'), asyncRoute(async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isSafeInteger(id) || id < 1) return res.status(400).json({ error: 'Invalid exam.' });
+    const { title, instructions, startsAt, endsAt, durationMinutes, marksCorrect, marksWrong, status, questions } = req.body;
+    const start = new Date(startsAt), end = new Date(endsAt);
+    const validQuestions = Array.isArray(questions) && questions.length > 0 && questions.length <= 200 && questions.every(q =>
+        typeof q.question === 'string' && q.question.trim() && ['A','B','C','D'].every(k => typeof q[k] === 'string' && q[k].trim()) && ['A','B','C','D'].includes(q.answer)
+    );
+    if (!String(title || '').trim() || String(title).length > 200 || !Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime()) || end <= start || !Number.isFinite(Number(durationMinutes)) || Number(durationMinutes) < 1 || Number(durationMinutes) > 600 || !Number.isFinite(Number(marksCorrect)) || !Number.isFinite(Number(marksWrong)) || !['draft','published','closed'].includes(status) || !validQuestions) {
+        return res.status(400).json({ error: 'Provide valid exam details and at least one valid MCQ question.' });
+    }
+    const connection = await db.getConnection();
+    try {
+        await connection.beginTransaction();
+        const [found] = await connection.execute('SELECT id FROM exams WHERE id = ? FOR UPDATE', [id]);
+        if (!found.length) { await connection.rollback(); return res.status(404).json({ error: 'Exam not found.' }); }
+        const [attempts] = await connection.execute('SELECT COUNT(*) AS total FROM exam_attempts WHERE exam_id = ?', [id]);
+        if (Number(attempts[0].total) > 0) { await connection.rollback(); return res.status(409).json({ error: 'This exam already has student attempts, so its questions and schedule are locked to protect results.' }); }
+        await connection.execute(
+            `UPDATE exams SET title=?, instructions=?, starts_at=?, ends_at=?, duration_minutes=?, marks_correct=?, marks_wrong=?, status=? WHERE id=?`,
+            [String(title).trim(), String(instructions || '').trim() || null, start, end, Number(durationMinutes), Number(marksCorrect), Number(marksWrong), status, id]
+        );
+        await connection.execute('DELETE FROM exam_questions WHERE exam_id = ?', [id]);
+        for (const q of questions) await connection.execute(
+            `INSERT INTO exam_questions (exam_id, question_text, option_a, option_b, option_c, option_d, correct_option) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+            [id, q.question.trim(), q.A.trim(), q.B.trim(), q.C.trim(), q.D.trim(), q.answer]
+        );
+        await connection.commit();
+        res.json({ message: 'Exam updated successfully.' });
+    } catch (error) { await connection.rollback(); throw error; }
+    finally { connection.release(); }
+}));
+
+app.delete('/api/admin/exams/:id', auth, only('admin'), asyncRoute(async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isSafeInteger(id) || id < 1) return res.status(400).json({ error: 'Invalid exam.' });
+    const [attempts] = await db.execute('SELECT COUNT(*) AS total FROM exam_attempts WHERE exam_id = ?', [id]);
+    if (Number(attempts[0].total) > 0) return res.status(409).json({ error: 'This exam has student attempts and cannot be deleted, to preserve examination records.' });
+    const connection = await db.getConnection();
+    try {
+        await connection.beginTransaction();
+        await connection.execute('DELETE FROM exam_questions WHERE exam_id = ?', [id]);
+        const [result] = await connection.execute('DELETE FROM exams WHERE id = ?', [id]);
+        await connection.commit();
+        if (!result.affectedRows) return res.status(404).json({ error: 'Exam not found.' });
+        res.json({ message: 'Exam deleted successfully.' });
+    } catch (error) { await connection.rollback(); throw error; }
+    finally { connection.release(); }
 }));
 
 app.get('/api/exams', auth, asyncRoute(async (req, res) => {
@@ -1497,7 +1681,7 @@ app.post('/api/admin/faculty/:id', auth, only('admin'), asyncRoute(async (req, r
 app.get('/api/search', optionalAuth, asyncRoute(async (req, res) => {
     const q = String(req.query.q || '').trim().slice(0, 80);
 
-    if (q.length < 2) {
+    if (q.length < 1) {
         return res.json({ profiles: [], posts: [] });
     }
 
@@ -1516,7 +1700,8 @@ app.get('/api/search', optionalAuth, asyncRoute(async (req, res) => {
 
     const [posts] = await db.execute(
         `SELECT p.id, p.kind, p.title, p.body, p.media_url,
-                p.created_at, u.full_name AS author
+                p.created_at, u.full_name AS author,
+                (SELECT COUNT(*) FROM post_views v WHERE v.post_id = p.id) AS views
          FROM posts p
          JOIN users u ON u.id = p.admin_id
          WHERE p.title LIKE ? OR p.body LIKE ?
@@ -2352,6 +2537,22 @@ async function startServer() {
     try {
         await db.query('SELECT 1');
 
+        await db.query(`
+            CREATE TABLE IF NOT EXISTS post_views (
+                id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                post_id BIGINT UNSIGNED NOT NULL,
+                viewer_key_hash CHAR(64) NOT NULL,
+                user_id BIGINT UNSIGNED NULL,
+                created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                UNIQUE KEY uq_post_viewer (post_id, viewer_key_hash),
+                INDEX idx_post_views_post (post_id),
+                CONSTRAINT fk_post_views_post FOREIGN KEY (post_id)
+                    REFERENCES posts(id) ON DELETE CASCADE,
+                CONSTRAINT fk_post_views_user FOREIGN KEY (user_id)
+                    REFERENCES users(id) ON DELETE SET NULL
+            )
+        `);
+
         await db.query(
             `ALTER TABLE users
              MODIFY COLUMN role
@@ -2555,6 +2756,7 @@ async function startServer() {
         console.log('HabitUp permanent categories verified.');
         console.log('Direct-message history retention: permanent.');
         console.log('Media Gallery playlist tables verified.');
+        console.log('Unique post view tracking table verified.');
 
         app.listen(PORT, () => {
             console.log(`Ravenshaw IKS portal running on port ${PORT}`);

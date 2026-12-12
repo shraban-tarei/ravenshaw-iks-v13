@@ -1,0 +1,14 @@
+ADMIN EXAM MANAGEMENT UPDATE
+
+Admin Media Management now also contains an Examination Management section.
+Admins can edit exam title, instructions, start/end time, duration, marks,
+status, and MCQ question JSON, or delete exams with no student attempts.
+
+Safety rule: exams with any student attempt are locked against edits and deletion
+so submitted answers and results remain intact. The API enforces this server-side.
+
+No database schema migration is required. Uses existing exams, exam_questions,
+and exam_attempts tables.
+
+Checks performed: node --check src/server.js; node --check public/app.js; npm test.
+Live TiDB/Render integration must still be tested after deployment.

@@ -25,6 +25,11 @@ const html = fs.readFileSync(path.join(root, 'public/index.html'), 'utf8');
 const styles = fs.readFileSync(path.join(root, 'public/styles.css'), 'utf8');
 
 assert.match(server, /registrationLimiter/);
+assert.match(server, /CREATE TABLE IF NOT EXISTS post_views/);
+assert.match(server, /\/api\/posts\/:id\/view/);
+assert.match(server, /COUNT\(\*\) FROM post_views/);
+assert.match(frontend, /observePostViews\(content\)/);
+assert.match(frontend, /data-post-view-id/);
 assert.match(server, /loginLimiter/);
 assert.ok(server.includes('/api/auth/register'));
 assert.ok(server.includes('/api/auth/recovery/check'));

@@ -1,0 +1,13 @@
+RAVENSHAW IKS PORTAL — SEARCH ENGINE UI UPDATE
+
+- Renamed the dashboard menu item to Search Engine.
+- Replaced the old 'Search the website' panel and submit button with a rounded Google-style search field.
+- Search page focuses the input when opened (mobile browser may display its keyboard when focus is allowed by the browser).
+- Shows a thumbnail-only grid of all available IKS posts/media, including video, photo, PDF and notice items.
+- Filters results as the user types, including single-character queries, with a short debounce.
+- Displays matching profile and content suggestions below the search field.
+- Stores recent searches in this browser's localStorage and provides a delete control beside each item.
+- Selecting a thumbnail opens the existing video, photo or notice/PDF flow.
+
+Checks run: node --check public/app.js; node --check src/server.js; npm test.
+Live database / hosting integration has not been tested in this environment.

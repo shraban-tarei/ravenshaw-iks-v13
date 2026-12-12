@@ -3697,11 +3697,25 @@ select:focus-visible {
 #dashboard.hide { display: none !important; }
 
 .habitup-home-hero {
-    min-height: 230px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
+    min-height: 270px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr);
+    align-items: center;
+    gap: clamp(20px, 4vw, 42px);
+}
+.habitup-home-hero-copy { min-width: 0; }
+.habitup-home-thumbnail {
+    display: block;
+    width: 100%;
+    height: clamp(190px, 24vw, 290px);
+    object-fit: cover;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,.3);
+    box-shadow: 0 16px 36px rgba(0,0,0,.22);
+}
+@media (max-width: 680px) {
+    .habitup-home-hero { grid-template-columns: 1fr; gap: 20px; }
+    .habitup-home-thumbnail { height: 190px; }
 }
 .habitup-primary-action { margin-top: 16px; background: #e9c98f !important; color: #19354b !important; }
 .habitup-odia-introduction { padding: clamp(22px,4vw,42px); margin: 22px 0; }
@@ -5007,6 +5021,13 @@ textarea:disabled {
 .video-watch-channel { color: var(--muted, #777); font-size: 13px; }
 .notice-photo { display: block; width: 100%; max-height: 680px; object-fit: contain; background: #f5f5f5; border-radius: 12px; }
 .notice-document-preview { display: grid; gap: 10px; padding: 16px; border: 1px solid #ddd; border-radius: 12px; background: #fafafa; }
+.notice-pdf-preview { position: relative; width: 100%; min-height: 190px; max-height: 430px; overflow: hidden; display: grid; place-items: center; background: linear-gradient(135deg,#f4f1eb,#e7e2d8); border-radius: 12px; }
+.notice-pdf-thumbnail { display: block; width: 100%; max-height: 430px; min-height: 190px; object-fit: contain; background: #f7f7f7; }
+.notice-pdf-label { position: absolute; right: 12px; bottom: 12px; padding: 5px 9px; border-radius: 6px; background: #b42318; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .06em; box-shadow: 0 2px 8px #0002; }
+.notice-pdf-fallback { width: 100%; min-height: 190px; padding: 24px; display: grid; place-content: center; justify-items: center; gap: 9px; text-align: center; color: #344054; background: linear-gradient(135deg,#f8f6f2,#e9e4dc); }
+.notice-pdf-fallback[hidden] { display: none; }
+.notice-pdf-fallback-icon { display: grid; place-items: center; width: 58px; height: 68px; border-radius: 8px; background: #b42318; color: white; font-size: 17px; font-weight: 900; box-shadow: 0 5px 15px #0002; }
+
 .notice-document-icon { font-size: 30px; }
 .notice-document-preview a { width: fit-content; }
 
@@ -5214,3 +5235,57 @@ textarea:disabled {
 .messenger-fullscreen .dashmain{padding:0!important;overflow:hidden!important}
 .messenger-fullscreen #content{padding:0!important}
 @media(max-width:700px){.messages-inbox-page{padding:14px 12px;border-radius:12px;min-height:calc(100vh - 110px)}.messages-inbox-heading h2{font-size:20px}}
+
+/* Admin media management */
+.admin-media-manager { display:grid; gap:16px; }
+.admin-media-manager-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.admin-media-manager-heading h2 { margin:5px 0; }
+.admin-media-manager-heading p { margin:0; color:var(--muted,#8b8b98); }
+.admin-media-manager-tools { display:grid; grid-template-columns:minmax(0,1fr) minmax(150px,220px); gap:10px; }
+.admin-media-list { display:grid; gap:14px; }
+.admin-managed-media-card { display:grid; grid-template-columns:150px minmax(0,1fr); gap:16px; padding:15px; border:1px solid var(--line,rgba(255,255,255,.12)); border-radius:16px; background:var(--panel,rgba(255,255,255,.04)); }
+.admin-managed-media-preview { min-height:130px; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:12px; background:rgba(120,100,170,.12); color:var(--text,#fff); font-weight:700; }
+.admin-managed-media-preview img { width:100%; height:100%; min-height:130px; max-height:190px; object-fit:cover; }
+.admin-managed-media-form { display:grid; gap:10px; min-width:0; }
+.admin-managed-media-form label { display:grid; gap:5px; font-size:.88rem; font-weight:600; }
+.admin-managed-media-meta { display:flex; gap:8px; align-items:center; color:var(--muted,#999); font-size:.78rem; }
+.admin-managed-media-actions { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.danger-action { background:#8d2634 !important; color:#fff !important; }
+@media(max-width:640px) { .admin-managed-media-card { grid-template-columns:1fr; } .admin-managed-media-preview { max-height:180px; } .admin-media-manager-tools { grid-template-columns:1fr; } }
+
+/* Google-style portal media search */
+.portal-search-shell{width:min(100%,1050px);margin:12px auto 40px;padding:0 12px}
+.portal-search-box{height:54px;display:flex;align-items:center;gap:13px;padding:0 19px;border:1px solid #dedee5;border-radius:999px;background:#fff;box-shadow:0 2px 10px rgba(25,25,35,.08);transition:box-shadow .18s,border-color .18s}
+.portal-search-box:focus-within{border-color:#c7c7d0;box-shadow:0 3px 16px rgba(25,25,35,.16)}
+.portal-search-box>span{font-size:27px;color:#777;line-height:1}
+.portal-search-box input{flex:1;min-width:0;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:#202124;font-size:17px;padding:0!important}
+.portal-search-box button{border:0;background:transparent;color:#777;font-size:24px;cursor:pointer}
+.portal-search-history-list{margin:7px 12px 10px;padding:5px 0;border-radius:14px;background:#fff;box-shadow:0 5px 18px rgba(20,20,30,.09)}
+.portal-search-history-row{display:flex;align-items:center;justify-content:space-between;min-height:39px;padding:0 12px}
+.portal-search-history-row>button:first-child{display:flex;align-items:center;gap:13px;flex:1;text-align:left;border:0;background:transparent;color:#444;padding:8px 0;cursor:pointer}
+.portal-search-history-delete{border:0;background:transparent;color:#888;font-size:21px;padding:5px 8px;cursor:pointer}
+.portal-search-suggestions{margin:0 12px;max-height:330px;overflow:auto;background:#fff;border-radius:0 0 14px 14px}
+.portal-search-suggestion{width:100%;display:flex;align-items:center;gap:13px;padding:10px 13px;border:0;background:#fff;color:#292929;text-align:left;cursor:pointer}
+.portal-search-suggestion:hover,.portal-search-history-row:hover{background:#f6f6f8}
+.portal-search-suggestion-icon{width:22px;color:#777;text-align:center;font-size:17px}
+.portal-search-loading,.portal-search-empty{padding:14px;color:#777;text-align:center}
+.portal-search-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:8px;margin-top:18px}
+.portal-search-thumb{position:relative;display:block;overflow:hidden;aspect-ratio:1/1;padding:0;border:0;border-radius:12px;background:#eee;cursor:pointer}
+.portal-search-thumb img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .2s}
+.portal-search-thumb:hover img{transform:scale(1.045)}
+.portal-search-type-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#f1f1f4,#dddde5);color:#686878;font-size:28px;font-weight:700}
+.portal-search-play{position:absolute;right:9px;bottom:8px;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#0009;color:white;font-size:12px}
+.portal-search-file-tag{position:absolute;right:8px;bottom:8px;padding:4px 7px;border-radius:5px;background:#b3261e;color:white;font-size:10px;font-weight:700}
+@media(max-width:600px){.portal-search-shell{padding:0 9px}.portal-search-box{height:51px}.portal-search-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.portal-search-thumb{border-radius:8px}}
+
+/* Admin examination management */
+.admin-exam-manager { display:grid; gap:14px; margin-top:28px; padding-top:24px; border-top:1px solid var(--border,rgba(128,128,128,.25)); }
+.admin-exam-list { display:grid; gap:14px; }
+.admin-managed-exam-card { display:grid; gap:14px; padding:16px; border:1px solid var(--border,rgba(128,128,128,.25)); border-radius:16px; background:var(--panel,rgba(128,128,128,.06)); }
+.admin-managed-exam-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.admin-managed-exam-heading > div { display:grid; gap:5px; }
+.admin-managed-exam-heading small { color:var(--muted,#888); }
+.admin-managed-exam-form { display:grid; gap:12px; }
+.admin-managed-exam-form label { display:grid; gap:6px; }
+.admin-exam-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+@media(max-width:700px) { .admin-exam-fields { grid-template-columns:1fr; } }

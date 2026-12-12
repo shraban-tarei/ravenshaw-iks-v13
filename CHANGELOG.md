@@ -40,3 +40,9 @@ Local project checks pass. Live database, Cloudinary, hosting, SMS/OTP, load and
 - Restyled the direct-message contact header with a compact WhatsApp-inspired green identity bar; removed the secondary blue community label and reduced the contact name size.
 - Added a draggable floating Previous conversations panel on the Direct messages page.
 - Added small red unread-count badges over sender profile pictures in unread and conversation-history lists.
+
+
+## PDF URL source fix (2026-12-12)
+- Removed the invalid Cloudinary fl_inline transformation from PDF delivery.
+- Normalized legacy saved Cloudinary URLs in posts API responses and newly uploaded files.
+- Added cache-busting for the updated frontend script.

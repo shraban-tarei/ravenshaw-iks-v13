@@ -1,0 +1,8 @@
+PDF NOTICE CARD PREVIEW UPDATE
+
+- PDF notices now request a first-page JPEG preview from Cloudinary using f_jpg,pg_1,w_1000.
+- The preview is shown in the Notices feed while scrolling, instead of a black/blank document tile.
+- The original PDF URL remains unchanged for opening and downloading the actual PDF.
+- If Cloudinary cannot render the thumbnail (for example, PDF delivery/security settings or unsupported asset configuration), a styled PDF cover fallback is shown instead of a black box.
+
+This is a frontend preview enhancement. It does not change Cloudinary account security settings or make a private PDF public.

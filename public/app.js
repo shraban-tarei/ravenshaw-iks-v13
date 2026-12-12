@@ -88,7 +88,7 @@ const HABITUP_CATEGORIES = [
     { title: 'Self-Hypnosis', slug: 'self-hypnosis', icon: '✨', odiaTitle: 'ସେଲ୍ଫ-ହିପ୍ନୋସିସ୍: ଧ୍ୟାନ ଓ କଳ୍ପନାର ଅଭ୍ୟାସ', image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=85', odiaIntro: 'ସେଲ୍ଫ-ହିପ୍ନୋସିସ୍ ଶବ୍ଦଟି ଶାନ୍ତ ଧ୍ୟାନ, ନିର୍ଦ୍ଦେଶିତ କଳ୍ପନା ଓ ଧ୍ୟାନ କେନ୍ଦ୍ରିତ କରିବାର କିଛି ପ୍ରକ୍ରିୟାକୁ ବୁଝାଇପାରେ। ଏହାର ଅର୍ଥ ନିଜ ଉପରେ ନିୟନ୍ତ୍ରଣ ହରାଇବା ନୁହେଁ। କେତେକ ଲୋକ ଏହାକୁ ମଞ୍ଚଭୀତି କିମ୍ବା ପ୍ରଦର୍ଶନ ପୂର୍ବରୁ ମନକୁ ଶାନ୍ତ କରିବା ପାଇଁ ଅଭ୍ୟାସ କରନ୍ତି, କିନ୍ତୁ ପ୍ରଭାବ ବ୍ୟକ୍ତିଭେଦେ ଭିନ୍ନ ହୋଇପାରେ। ସରଳ ନିର୍ଦ୍ଦେଶିତ ଅଭ୍ୟାସ କରିବାବେଳେ ସୁରକ୍ଷିତ ସ୍ଥାନ ବାଛନ୍ତୁ, ଗାଡ଼ି ଚଳାଇବା ସମୟରେ କେବେ କରନ୍ତୁ ନାହିଁ ଏବଂ ଅସୁବିଧା ହେଲେ ବନ୍ଦ କରନ୍ତୁ। ଏହା ଚିକିତ୍ସାର ବିକଳ୍ପ ନୁହେଁ; ମନୋସ୍ୱାସ୍ଥ୍ୟ ସମସ୍ୟା ପାଇଁ ଯୋଗ୍ୟ ବିଶେଷଜ୍ଞଙ୍କୁ ଦେଖନ୍ତୁ।' },
     { title: 'EFT (Emotional Freedom Technique)', slug: 'eft', icon: '🤲', odiaTitle: 'ଇଏଫ୍ଟି: ଭାବନାକୁ ଚିହ୍ନିବା ଓ ଆତ୍ମପର୍ଯ୍ୟବେକ୍ଷଣ', image: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1400&q=85', odiaIntro: 'ଇମୋସନାଲ୍ ଫ୍ରିଡମ୍ ଟେକ୍ନିକ୍ ବା EFT କେତେକ ସ୍ୱୟଂସହାୟତା ଗୋଷ୍ଠୀରେ ଟ୍ୟାପିଂ ଓ ଭାବନାକୁ ଶବ୍ଦରେ ବ୍ୟକ୍ତ କରିବା ସହ ଯୋଡ଼ାଯାଏ। ଏହାର ବୈଜ୍ଞାନିକ ପ୍ରମାଣ ସୀମିତ ଓ ଭିନ୍ନ ମାନର; ତେଣୁ ଏହାକୁ ସମସ୍ତ ସମସ୍ୟାର ନିଶ୍ଚିତ ଉପଚାର ବୋଲି ଧରିବା ଉଚିତ ନୁହେଁ। ଏହି ବିଭାଗରେ ଭାବନାକୁ ଚିହ୍ନିବା, ଚାପର କାରଣ ଲେଖିବା, ସୁରକ୍ଷିତ ଭାବରେ ନିଜକୁ ସାନ୍ତ୍ୱନା ଦେବା ଓ ଆବଶ୍ୟକ ସମୟରେ ସହାୟତା ମାଗିବା ଶିଖାଯିବ। ଟ୍ୟାପିଂ କରିବାରେ ଅସୁବିଧା ଲାଗିଲେ ଏହା କରିବା ଆବଶ୍ୟକ ନାହିଁ। ଗଭୀର ମନୋକଷ୍ଟ ଥିଲେ ପ୍ରଶିକ୍ଷିତ କାଉନସେଲରଙ୍କ ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ।' },
     { title: 'Trauma Release', slug: 'trauma-release', icon: '🕊️', odiaTitle: 'ଆଘାତ ପରବର୍ତ୍ତୀ ସହାୟତା ଓ ସୁରକ୍ଷିତ ଯତ୍ନ', image: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1400&q=85', odiaIntro: 'ମାନସିକ ଆଘାତ ବା ଟ୍ରମା ଅନୁଭବ ପ୍ରତ୍ୟେକ ଲୋକଙ୍କ ଉପରେ ଭିନ୍ନ ପ୍ରଭାବ ପକାଇପାରେ। ଏହାର ସ୍ମୃତି, ଭୟ, ଅସୁରକ୍ଷା ବା ଦୈନନ୍ଦିନ କାର୍ଯ୍ୟରେ ଅସୁବିଧା ହୋଇପାରେ। ଏହି ବିଭାଗର ଉଦ୍ଦେଶ୍ୟ କାହାକୁ ନିଜେ ନିଜର ଚିକିତ୍ସା କରିବାକୁ କହିବା ନୁହେଁ; ସୁରକ୍ଷା, ସମ୍ମାନ, ସମର୍ଥନ ଓ ଯୋଗ୍ୟ ସହାୟତାର ଗୁରୁତ୍ୱ ବୁଝାଇବା। ଜୋର କରି ଘଟଣା ମନେ ପକାଇବା, ଅନିଚ୍ଛିତ ଶାରୀରିକ ଅଭ୍ୟାସ କିମ୍ବା ଅନ୍ୟଙ୍କୁ ଅନୁଭବ କହିବାକୁ ବାଧ୍ୟ କରିବା ଉଚିତ ନୁହେଁ। ବିଶ୍ୱସ୍ତ ବ୍ୟକ୍ତି, କାଉନସେଲର କିମ୍ବା ମନୋସ୍ୱାସ୍ଥ୍ୟ ବିଶେଷଜ୍ଞଙ୍କ ସହାୟତା ନିଅନ୍ତୁ। ତତ୍କାଳ ବିପଦ ଥିଲେ ସ୍ଥାନୀୟ ଜରୁରୀ ସେବାକୁ ଯୋଗାଯୋଗ କରନ୍ତୁ।' },
-    { title: 'Chants', slug: 'chants', icon: 'ॐ', odiaTitle: 'ମନ୍ତ୍ର, ଜପ ଓ ଧ୍ୱନି ପରମ୍ପରା', image: 'https://images.unsplash.com/photo-1511379938547-c1f694198d?auto=format&fit=crop&w=1400&q=85', odiaIntro: 'ମନ୍ତ୍ର ଓ ଜପ ଭାରତୀୟ ଧାର୍ମିକ, ଦାର୍ଶନିକ ଓ ସାଂସ୍କୃତିକ ପରମ୍ପରାରେ ଗଭୀର ସ୍ଥାନ ରଖିଛି। ବିଭିନ୍ନ ଭାଷା, ସମ୍ପ୍ରଦାୟ ଓ ଅଞ୍ଚଳରେ ଧ୍ୱନି, ଛନ୍ଦ, ଉଚ୍ଚାରଣ ଓ ଅର୍ଥର ଅଲଗା ଧାରା ଦେଖାଯାଏ। ଏହି ବିଭାଗରେ ମନ୍ତ୍ରର ଇତିହାସ, ଭାଷା, ସାହିତ୍ୟ, ସଙ୍ଗୀତମୟ ପାଠ ଓ ସାମାଜିକ ପରିପ୍ରେକ୍ଷ୍ୟ ଅଧ୍ୟୟନ କରାଯିବ। ଜପ କରିବା ବ୍ୟକ୍ତିଗତ ଆସ୍ଥା ଓ ପସନ୍ଦର ବିଷୟ; କାହାକୁ ନିର୍ଦ୍ଦିଷ୍ଟ ଧାର୍ମିକ ଅଭ୍ୟାସ କରିବାକୁ ବାଧ୍ୟ କରାଯିବ ନାହିଁ। ଧ୍ୱନିର ଅର୍ଥ ବୁଝିବା, ଉଚ୍ଚାରଣ ଶିଖିବା ଓ ଅନ୍ୟ ପରମ୍ପରାକୁ ସମ୍ମାନ କରିବା ଏହାର ମୁଖ୍ୟ ଶିକ୍ଷା।' },
+    { title: 'Chants', slug: 'chants', icon: 'ॐ', odiaTitle: 'ମନ୍ତ୍ର, ଜପ ଓ ଧ୍ୱନି ପରମ୍ପରା', image: 'https://images.unsplash.com/photo-1685736620009-a394d7d45149?auto=format&fit=crop&fm=jpg&q=85&w=1400', odiaIntro: 'ମନ୍ତ୍ର ଓ ଜପ ଭାରତୀୟ ଧାର୍ମିକ, ଦାର୍ଶନିକ ଓ ସାଂସ୍କୃତିକ ପରମ୍ପରାରେ ଗଭୀର ସ୍ଥାନ ରଖିଛି। ବିଭିନ୍ନ ଭାଷା, ସମ୍ପ୍ରଦାୟ ଓ ଅଞ୍ଚଳରେ ଧ୍ୱନି, ଛନ୍ଦ, ଉଚ୍ଚାରଣ ଓ ଅର୍ଥର ଅଲଗା ଧାରା ଦେଖାଯାଏ। ଏହି ବିଭାଗରେ ମନ୍ତ୍ରର ଇତିହାସ, ଭାଷା, ସାହିତ୍ୟ, ସଙ୍ଗୀତମୟ ପାଠ ଓ ସାମାଜିକ ପରିପ୍ରେକ୍ଷ୍ୟ ଅଧ୍ୟୟନ କରାଯିବ। ଜପ କରିବା ବ୍ୟକ୍ତିଗତ ଆସ୍ଥା ଓ ପସନ୍ଦର ବିଷୟ; କାହାକୁ ନିର୍ଦ୍ଦିଷ୍ଟ ଧାର୍ମିକ ଅଭ୍ୟାସ କରିବାକୁ ବାଧ୍ୟ କରାଯିବ ନାହିଁ। ଧ୍ୱନିର ଅର୍ଥ ବୁଝିବା, ଉଚ୍ଚାରଣ ଶିଖିବା ଓ ଅନ୍ୟ ପରମ୍ପରାକୁ ସମ୍ମାନ କରିବା ଏହାର ମୁଖ୍ୟ ଶିକ୍ଷା।' },
     { title: 'Hypnosis / Subconscious Training and Reprogramming', slug: 'hypnosis-subconscious-training', icon: '🌙', odiaTitle: 'ହିପ୍ନୋସିସ୍ ଓ ଅଭ୍ୟାସ ଗଠନର ମନୋବିଜ୍ଞାନ', image: 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1400&q=85', odiaIntro: 'ହିପ୍ନୋସିସ୍ ଏକ ବିଶେଷ ଧ୍ୟାନାବସ୍ଥା ଓ ସୁପାରିଶ ପ୍ରତି ଧ୍ୟାନ କେନ୍ଦ୍ରିତ କରିବା ସହ ଜଡ଼ିତ ବିଷୟ। “ସବ୍\u200cକନ୍\u200cସସ୍\u200c ରିପ୍ରୋଗ୍ରାମିଂ” ଶବ୍ଦଟି ଲୋକପ୍ରିୟ ଆଲୋଚନାରେ ବ୍ୟବହୃତ ହେଲେ ମଧ୍ୟ ମସ୍ତିଷ୍କକୁ କମ୍ପ୍ୟୁଟର ପରି ଏକ ମୁହୂର୍ତ୍ତରେ ପୁନଃପ୍ରୋଗ୍ରାମ କରିହେବ ବୋଲି ଧରିବା ଭୁଲ। ଅଭ୍ୟାସ ବଦଳାଇବା ପାଇଁ ସ୍ପଷ୍ଟ ଲକ୍ଷ୍ୟ, ପରିବେଶର ସଂଶୋଧନ, ପୁନରାବୃତ୍ତି, ପ୍ରତିଫଳନ ଓ ସମର୍ଥନ ଦରକାର। ହିପ୍ନୋସିସ୍ ସମ୍ପର୍କିତ ଅଭ୍ୟାସ କେବଳ ଯୋଗ୍ୟ ପ୍ରଶିକ୍ଷକଙ୍କ ନିର୍ଦ୍ଦେଶରେ ଓ ସ୍ୱଇଚ୍ଛାରେ ହେବା ଉଚିତ। ଏହାକୁ ମନୋଚିକିତ୍ସା କିମ୍ବା ଡାକ୍ତରୀ ଚିକିତ୍ସାର ବିକଳ୍ପ କରନ୍ତୁ ନାହିଁ।' },
     { title: 'Mantra Magnetism (Bio-Magnetic Field)', slug: 'mantra-magnetism', icon: '🧿', odiaTitle: 'ମନ୍ତ୍ର, ଧ୍ୟାନ ଓ ଚୁମ୍ବକତ୍ୱ ସମ୍ପର୍କିତ ଧାରଣା', image: 'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=85', odiaIntro: 'ମନ୍ତ୍ର ମ୍ୟାଗ୍ନେଟିଜମ୍ ବା ବାୟୋ-ମ୍ୟାଗ୍ନେଟିକ୍ ଫିଲ୍ଡ ଶବ୍ଦଗୁଡ଼ିକ କେତେକ ଆଧୁନିକ ସ୍ୱୟଂବିକାଶ ଆଲୋଚନାରେ ମିଳେ। ଏହି ବିଷୟକୁ ଅଧ୍ୟୟନ କରିବାବେଳେ ପରମ୍ପରାଗତ ମନ୍ତ୍ର ଅଭ୍ୟାସ, ବ୍ୟକ୍ତିଗତ ଅନୁଭବ ଓ ବୈଜ୍ଞାନିକ ଭାବେ ପରୀକ୍ଷିତ ଚୁମ୍ବକତ୍ୱ ମଧ୍ୟରେ ପାର୍ଥକ୍ୟ ବୁଝିବା ଆବଶ୍ୟକ। ମନୁଷ୍ୟ ଶରୀରର କିଛି ଜୈବ-ବିଦ୍ୟୁତ କ୍ରିୟା ଅଛି, କିନ୍ତୁ ମନ୍ତ୍ର ଦ୍ୱାରା ଅଦୃଶ୍ୟ ଚୁମ୍ବକୀୟ କ୍ଷେତ୍ରକୁ ନିୟନ୍ତ୍ରଣ କରି ସମସ୍ତ ସମସ୍ୟା ସମାଧାନ ହୁଏ ବୋଲି ପ୍ରମାଣିତ ନୁହେଁ। ଏଠାରେ ସାଂସ୍କୃତିକ ଅର୍ଥ, ଧ୍ୱନି, ଧ୍ୟାନ, ମନୋନିବେଶ ଓ ବୈଜ୍ଞାନିକ ସାକ୍ଷ୍ୟକୁ ପୃଥକ୍ ଭାବରେ ଆଲୋଚନା କରାଯିବ।' },
 ];
@@ -190,10 +190,15 @@ function initialize() {
 
     document.addEventListener('click', handleDocumentClick);
     document.addEventListener('submit', handleDocumentSubmit);
+    document.addEventListener('input', event => { if (event.target.matches('#adminMediaSearch')) renderAdminMediaList(); });
+    document.addEventListener('change', event => { if (event.target.matches('#adminMediaFilter')) renderAdminMediaList(); });
+    document.addEventListener('input', event => {
+        if (event.target?.id === 'query') livePortalSearch(event.target.value);
+    });
     document.addEventListener('keydown', event => {
         if (event.key === 'Enter' && event.target?.id === 'query') {
-            event.preventDefault();
-            globalSearch();
+            event.preventDefault(); savePortalSearch(event.target.value);
+            livePortalSearch(event.target.value, true);
         }
     });
 
@@ -705,7 +710,7 @@ function dashboard() {
 
     const items = [
         ['Home', '⌂'],
-        ['Search', '⌕'],
+        ['Search Engine', '⌕'],
         ['Messages', '✉'],
         ['Notices', '▤'],
         ['My profile', '♙']
@@ -827,22 +832,8 @@ function page(pageName, element) {
         renderHabitUpMessages();
     }
 
-    else if (pageName === 'Search' || pageName === 'Search profiles') {
-        content.innerHTML = `
-            <section class="iks-feature-panel">
-                <span class="iks-eyebrow">IKS PORTAL SEARCH</span>
-                <h2>Search the website</h2>
-                <p>Find registered profiles, notices, examinations, posts, photos and videos.</p>
-                <div class="iks-search-row">
-                    <input class="input" id="query" type="search"
-                        placeholder="Search profiles, posts, photos or videos…"
-                        aria-label="Search website" maxlength="80">
-                    <button type="button" class="action" data-action="globalSearch">Search</button>
-                </div>
-                <div id="results"></div>
-                <div id="conversation"></div>
-            </section>
-        `;
+    else if (pageName === 'Search' || pageName === 'Search Engine' || pageName === 'Search profiles') {
+        renderPortalSearch();
     }
 
     else if (pageName === 'Gemini AI') {
@@ -899,7 +890,7 @@ function page(pageName, element) {
                             `).join('')}
                         </optgroup>
                     </select>
-                    <p class="form-hint">Choose IKS to publish on the main IKS portal, or choose one HabitUp category to publish only inside that HabitUp category.</p>
+                    <p class="form-hint">Choose IKS to publish on the main IKS portal, or choose one HabitUp category to publish only inside that HabitUp category. IKS photos, PDFs and notices appear in the Notices section and are hidden from Home.</p>
                     <input class="input" type="file" name="file"
                         accept="image/*,video/*,.pdf" required>
                     <button class="action" type="submit">Publish</button>
@@ -910,23 +901,32 @@ function page(pageName, element) {
         renderHabitUpBottomNav('publish');
     }
 
-    else if (pageName === 'Search') {
-        content.innerHTML = `
-            <section class="iks-feature-panel">
-                <span class="iks-eyebrow">IKS PORTAL SEARCH</span>
-                <h2>Search the website</h2>
-                <p>Find people, notices, examinations, posts, photos and videos.</p>
-                <div class="iks-search-row">
-                    <input class="input" id="query" type="search" placeholder="Search profiles, posts, photos or videos…" aria-label="Search website">
-                    <button class="action" type="button" data-action="globalSearch">Search</button>
-                </div>
-                <div id="results"></div>
-            </section>
-        `;
+    else if (pageName === 'Search' || pageName === 'Search Engine') {
+        renderPortalSearch();
     }
 
     else if (pageName === 'Media Gallery') {
         renderMediaGallery();
+    }
+
+    else if (pageName === 'Admin Media Management' && user.role === 'admin') {
+        content.innerHTML = `
+            <section class="admin-media-manager">
+                <div class="admin-media-manager-heading">
+                    <div><span class="iks-eyebrow">ADMINISTRATION</span><h2>Media Management</h2><p>Manage published IKS photos, videos, notices and PDFs.</p></div>
+                    <button type="button" class="action secondary-action" data-action="page" data-page="Publish media">＋ Publish media</button>
+                </div>
+                <div class="admin-media-manager-tools"><input class="input" id="adminMediaSearch" type="search" placeholder="Search title or description…" aria-label="Search media"><select class="input" id="adminMediaFilter" aria-label="Filter media type"><option value="all">All media</option><option value="video">Videos</option><option value="photo">Photos</option><option value="notice">Notices</option><option value="pdf">PDFs</option></select></div>
+                <p id="adminMediaStatus" role="status">Loading published media…</p>
+                <div id="adminMediaList" class="admin-media-list"></div>
+                <section class="admin-exam-manager">
+                    <div class="admin-media-manager-heading"><div><h2>Examination Management</h2><p>Edit exam details and MCQ questions, or delete an exam that has no student attempts.</p></div></div>
+                    <p id="adminExamStatus" role="status">Loading examinations…</p>
+                    <div id="adminExamList" class="admin-exam-list"></div>
+                </section>
+            </section>`;
+        loadAdminMedia();
+        loadAdminExams();
     }
 
     else if (pageName === 'HabitUp') {
@@ -958,14 +958,24 @@ function page(pageName, element) {
         if (!notice) {
             content.innerHTML = '<div class="panel">Notice not found. Return to Notices and select a notice.</div>';
         } else {
-            const url = safe(notice.media_url || '');
-            const isImage = url && (/\/(?:image)\/upload\//i.test(notice.media_url) || /\.(?:jpe?g|png|webp|gif)(?:[?#]|$)/i.test(notice.media_url));
-            const isPdf = url && (/\.pdf(?:[?#]|$)/i.test(notice.media_url) || notice.kind === 'pdf');
+            const rawNoticeUrl = inlinePdfUrl(notice.media_url || '');
+            const url = safe(rawNoticeUrl);
+            let isImage = false;
+            let isPdf = false;
+            try {
+                const mediaPath = new URL(url, window.location.origin).pathname;
+                isImage = /\.(?:jpe?g|png|webp|gif)$/i.test(mediaPath) || /\/image\/upload\//i.test(mediaPath) && !/\.pdf$/i.test(mediaPath);
+                isPdf = notice.kind === 'pdf' || /\.pdf$/i.test(mediaPath);
+            } catch (_) {
+                isImage = /\.(?:jpe?g|png|webp|gif)(?:[?#]|$)/i.test(url);
+                isPdf = notice.kind === 'pdf' || /\.pdf(?:[?#]|$)/i.test(url);
+            }
+            const pdfUrl = isPdf ? inlinePdfUrl(rawNoticeUrl) : url;
             content.innerHTML = `<section class="notice-detail-page panel">
                 <button type="button" class="action secondary-action" data-action="page" data-page="Notices">← Back to Notices</button>
                 <article class="notice-detail-content"><span class="notice-detail-kicker">RAVENSHAW UNIVERSITY · NOTICE</span><h1>${safe(notice.title || 'Notice')}</h1>
                 <p class="notice-detail-meta">${safe(notice.author || 'Administration')} · ${safe(notice.category || 'Official notice')}</p>
-                ${url ? (isImage ? `<img class="notice-detail-image" src="${url}" alt="${safe(notice.title)}">` : isPdf ? `<iframe class="notice-detail-pdf" src="${url}#toolbar=1" title="${safe(notice.title)}"></iframe><p><a href="${url}" target="_blank" rel="noopener">Open PDF in a new tab</a></p>` : `<a href="${url}" target="_blank" rel="noopener">Open notice attachment</a>`) : ''}
+                ${url ? (isImage ? `<img class="notice-detail-image" src="${url}" alt="${safe(notice.title)}">` : isPdf ? `<iframe class="notice-detail-pdf" src="${safe(pdfUrl)}" title="${safe(notice.title)}" loading="lazy"></iframe><p><a href="${safe(pdfUrl)}" target="_blank" rel="noopener">Open PDF in a new tab</a> · <a href="${url}" target="_blank" rel="noopener">Download PDF</a></p>` : `<a href="${url}" target="_blank" rel="noopener">Open notice attachment</a>`) : ''}
                 ${notice.body ? `<div class="notice-detail-body">${safe(notice.body).replace(/\n/g, '<br>')}</div>` : ''}</article></section>`;
         }
     }
@@ -1130,6 +1140,7 @@ function page(pageName, element) {
                             ['HabitUp', '✦', 'Wellness community'],
                             ['Media Gallery', '▦', 'Photos and videos'],
                             ...(user.role === 'admin' ? [
+                                ['Admin Media Management', '⚙', 'Edit or delete portal media'],
                                 ['Publish media', '＋', 'Share portal content'],
                                 ['Create exam', '▤', 'Build an examination'],
                                 ['Live results', '▥', 'Review examination results'],
@@ -1244,6 +1255,12 @@ async function handleDocumentClick(event) {
         case 'globalSearch':
             await globalSearch();
             break;
+        case 'deleteManagedMedia':
+            await deleteManagedMedia(id);
+            break;
+        case 'deleteManagedExam':
+            await deleteManagedExam(id);
+            break;
         case 'appointAdmin':
             await appointAdmin(id);
             break;
@@ -1355,6 +1372,21 @@ async function handleDocumentClick(event) {
             activeMediaFilter = button.dataset.filter || 'all';
             loadMediaGallery();
             break;
+        case 'clearPortalSearch': {
+            const input = $('#query'); if (input) { input.value = ''; input.focus(); livePortalSearch(''); }
+            break;
+        }
+        case 'searchHistory': {
+            const input = $('#query');
+            if (input) { input.value = button.dataset.term || ''; input.focus(); livePortalSearch(input.value, true); }
+            break;
+        }
+        case 'deleteSearchHistory':
+            deletePortalSearch(button.dataset.term || '');
+            break;
+        case 'searchPost':
+            openSearchPost(button.dataset.id);
+            break;
         case 'openLightbox':
             openLightbox(button.dataset.index);
             break;
@@ -1381,6 +1413,8 @@ async function handleDocumentSubmit(event) {
     if (form.id === 'habitMediaSearchForm') { event.preventDefault(); await searchHabitUpMedia(); }
     else if (form.id === 'habitFacultySearchForm') { event.preventDefault(); await searchHabitUpFaculty(); }
     else if (form.id === 'postForm') await publish(event);
+    else if (form.matches('.admin-managed-media-form')) await saveManagedMedia(event);
+    else if (form.matches('.admin-managed-exam-form')) await saveManagedExam(event);
     else if (form.id === 'examForm') await createExam(event);
     else if (form.id === 'feedbackForm') await submitFeedback(event);
     else if (form.id === 'messageForm') await sendMessage(event);
@@ -1493,6 +1527,88 @@ async function openPublicProfile(id, name) {
     } catch (error) {
         overlay.innerHTML = `<section class="public-profile-modal"><header class="profile-modal-topbar"><span>Profile</span><button type="button" class="profile-modal-close" data-action="closeProfileModal">×</button></header><p class="profile-modal-loading">${safe(error.message || 'Could not load profile.')}</p></section>`;
     }
+}
+
+let portalSearchTimer = null;
+let portalSearchCatalog = [];
+const PORTAL_SEARCH_HISTORY_KEY = 'ruiks_search_history_v1';
+
+function getPortalSearchHistory() {
+    try { return JSON.parse(localStorage.getItem(PORTAL_SEARCH_HISTORY_KEY) || '[]').filter(x => typeof x === 'string'); }
+    catch { return []; }
+}
+function savePortalSearch(term) {
+    term = String(term || '').trim(); if (!term) return;
+    const history = [term, ...getPortalSearchHistory().filter(x => x.toLowerCase() !== term.toLowerCase())].slice(0, 12);
+    localStorage.setItem(PORTAL_SEARCH_HISTORY_KEY, JSON.stringify(history));
+    renderPortalSearchHistory();
+}
+function deletePortalSearch(term) {
+    localStorage.setItem(PORTAL_SEARCH_HISTORY_KEY, JSON.stringify(getPortalSearchHistory().filter(x => x !== term)));
+    renderPortalSearchHistory();
+}
+function renderPortalSearchHistory() {
+    const host = $('#portalSearchHistory'); if (!host) return;
+    const rows = getPortalSearchHistory();
+    host.innerHTML = rows.length ? `<div class="portal-search-history-list">${rows.map(term => `<div class="portal-search-history-row"><button type="button" data-action="searchHistory" data-term="${safe(term)}"><span>◷</span><span>${safe(term)}</span></button><button type="button" class="portal-search-history-delete" data-action="deleteSearchHistory" data-term="${safe(term)}" aria-label="Delete ${safe(term)} from search history" title="Delete">×</button></div>`).join('')}</div>` : '';
+}
+async function renderPortalSearch() {
+    const host = $('#content'); if (!host) return;
+    host.innerHTML = `<section class="portal-search-shell"><div class="portal-search-box"><span aria-hidden="true">⌕</span><input id="query" type="search" autocomplete="off" spellcheck="false" placeholder="Search Ravenshaw" aria-label="Search Ravenshaw content"><button type="button" id="portalSearchClear" data-action="clearPortalSearch" aria-label="Clear search" hidden>×</button></div><div id="portalSearchHistory"></div><div id="portalSearchSuggestions" class="portal-search-suggestions"></div><div id="portalSearchGrid" class="portal-search-grid" aria-live="polite"></div></section>`;
+    renderPortalSearchHistory();
+    const input = $('#query');
+    // Focus is triggered directly on entering the Search page so mobile browsers open the keyboard.
+    requestAnimationFrame(() => { input?.focus({ preventScroll: true }); });
+    try {
+        const posts = await api('/posts');
+        portalSearchCatalog = Array.isArray(posts) ? posts : [];
+        window.__ruiksVideoPosts = portalSearchCatalog.filter(p => p.kind === 'video');
+        window.__ruiksNoticePosts = portalSearchCatalog.filter(p => ['notice','pdf'].includes(p.kind));
+        renderPortalSearchGrid(portalSearchCatalog);
+    } catch { $('#portalSearchGrid').innerHTML = '<p class="portal-search-empty">Media could not be loaded. Please try again.</p>'; }
+}
+function portalSearchThumb(post) {
+    const url = safe(post.media_url || '');
+    if (post.kind === 'photo' && url) return `<img src="${url}" alt="" loading="lazy">`;
+    if (post.kind === 'video' && url) {
+        const poster = url.replace('/video/upload/', '/video/upload/so_0/').replace(/\.(mp4|webm)(?:\?.*)?$/i, '.jpg');
+        return `<img src="${poster}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="portal-search-type-fallback" hidden>▶</span><span class="portal-search-play">▶</span>`;
+    }
+    if (post.kind === 'pdf' && url) return `<img src="${safe(pdfPreviewUrl(post.media_url))}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="portal-search-type-fallback" hidden>PDF</span><span class="portal-search-file-tag">PDF</span>`;
+    if (post.kind === 'notice' && url && /\.(jpe?g|png|webp|gif)(?:[?#]|$)/i.test(post.media_url)) return `<img src="${url}" alt="" loading="lazy">`;
+    return `<span class="portal-search-type-fallback">${post.kind === 'video' ? '▶' : post.kind === 'pdf' ? 'PDF' : '▤'}</span>`;
+}
+function renderPortalSearchGrid(posts) {
+    const grid = $('#portalSearchGrid'); if (!grid) return;
+    grid.innerHTML = posts.length ? posts.map(post => `<button type="button" class="portal-search-thumb" data-action="searchPost" data-id="${Number(post.id)}" aria-label="Open ${safe(post.title || post.kind)}">${portalSearchThumb(post)}</button>`).join('') : '<p class="portal-search-empty">No media available yet.</p>';
+}
+function livePortalSearch(value, immediate = false) {
+    const term = String(value || '').trim();
+    const clear = $('#portalSearchClear'); if (clear) clear.hidden = !term;
+    clearTimeout(portalSearchTimer);
+    const suggestions = $('#portalSearchSuggestions');
+    if (!term) { suggestions.innerHTML = ''; renderPortalSearchHistory(); renderPortalSearchGrid(portalSearchCatalog); return; }
+    if (suggestions) suggestions.innerHTML = '<div class="portal-search-loading">Searching…</div>';
+    portalSearchTimer = setTimeout(async () => {
+        try {
+            const data = await api('/search?q=' + encodeURIComponent(term));
+            const posts = data.posts || [];
+            const matching = posts.filter(post => `${post.title || ''} ${post.body || ''} ${post.kind || ''}`.toLowerCase().includes(term.toLowerCase()));
+            const profileRows = (data.profiles || []).slice(0, 5).map(p => `<button type="button" class="portal-search-suggestion" data-action="openProfile" data-id="${Number(p.id)}" data-name="${safe(p.full_name)}"><span class="portal-search-suggestion-icon">♙</span><span>${safe(p.full_name)}</span></button>`).join('');
+            const postRows = matching.slice(0, 7).map(p => `<button type="button" class="portal-search-suggestion" data-action="searchPost" data-id="${Number(p.id)}"><span class="portal-search-suggestion-icon">${p.kind === 'video' ? '▶' : p.kind === 'pdf' ? 'PDF' : '▤'}</span><span>${safe(p.title)}</span></button>`).join('');
+            if (suggestions) suggestions.innerHTML = profileRows + postRows || '<div class="portal-search-empty">No matches found.</div>';
+            renderPortalSearchGrid(matching.length ? matching : portalSearchCatalog.filter(p => `${p.title || ''} ${p.body || ''} ${p.kind || ''}`.toLowerCase().includes(term.toLowerCase())));
+        } catch { if (suggestions) suggestions.innerHTML = '<div class="portal-search-empty">Search is temporarily unavailable.</div>'; }
+    }, immediate ? 0 : 140);
+}
+function openSearchPost(id) {
+    const post = portalSearchCatalog.find(item => Number(item.id) === Number(id));
+    const fallback = () => api('/posts').then(rows => { portalSearchCatalog = rows || []; const found = portalSearchCatalog.find(item => Number(item.id) === Number(id)); if (found) openSearchPost(found.id); });
+    if (!post) { fallback(); return; }
+    savePortalSearch($('#query')?.value || '');
+    if (post.kind === 'video') { activeVideoPost = post; page('Watch video'); return; }
+    if (post.kind === 'notice' || post.kind === 'pdf') { activeNoticePost = post; page('Notice detail'); return; }
+    if (post.kind === 'photo') { activeHabitPhoto = { url: post.media_url || '', title: post.title || 'Photo', category: post.category || '' }; page('HabitUp photo'); }
 }
 
 async function globalSearch() {
@@ -2293,11 +2409,15 @@ async function renderHabitUp() {
                 <button class="action" type="button" data-action="habitMessages">✉ Messages <span id="habitupUnreadBadge" class="habitup-unread-count"></span></button>
             </div>
             <div class="habitup-hero habitup-home-hero panel">
-                <span class="habitup-eyebrow">WELLNESS · AWARENESS · PERSONAL GROWTH</span>
-                <h2>HabitUp Community</h2>
-                <p>Build healthier habits, explore mindful practices and grow together as a university community.</p>
-                <button class="action habitup-primary-action" type="button"
-                    data-action="habitBrowseCategories">Explore learning categories <span aria-hidden="true">→</span></button>
+                <div class="habitup-home-hero-copy">
+                    <span class="habitup-eyebrow">WELLNESS · AWARENESS · PERSONAL GROWTH</span>
+                    <h2>HabitUp Community</h2>
+                    <p>Build healthier habits, explore mindful practices and grow together as a university community.</p>
+                    <button class="action habitup-primary-action" type="button"
+                        data-action="habitBrowseCategories">Explore learning categories <span aria-hidden="true">→</span></button>
+                </div>
+                <img class="habitup-home-thumbnail" src="${safe(HABITUP_CATEGORIES.find(item => item.slug === 'yoga')?.image || HABITUP_CATEGORIES[0].image)}"
+                    alt="HabitUp wellness and healthy lifestyle" fetchpriority="high">
             </div>
             <section class="habitup-visual-guide panel" aria-label="How HabitUp works">
                 <div class="habitup-visual-heading">
@@ -2620,7 +2740,8 @@ async function loadHabitCategories() {
                 <button type="button" class="habit-category-card habit-category-photo-card"
                     data-action="habitCategory" data-slug="${category.slug}">
                     <img class="habit-category-cover" src="${safe(row.cover_url || category.image)}"
-                        alt="${safe(category.title)}" loading="lazy">
+                        alt="${safe(category.title)}" loading="lazy"
+                        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1400&q=85';">
                     <span class="habit-category-photo-shade"></span>
                     <span class="habit-category-icon">${category.icon}</span>
                     <span class="habit-category-title">${safe(row.title || category.title)}</span>
@@ -2651,7 +2772,8 @@ async function renderHabitUpCategory(slug) {
             <article class="habitup-category-detail panel">
                 <div class="habitup-category-cover-wrap">
                     <img class="habitup-category-detail-image" src="${safe(categoryInfo.image)}"
-                        alt="${safe(categoryInfo.title)}" loading="lazy">
+                        alt="${safe(categoryInfo.title)}" loading="lazy"
+                        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1400&q=85';">
                     <div class="habitup-category-image-overlay">
                         <span>${categoryInfo.icon}</span>
                         <div><small>HABITUP LEARNING SERIES</small><h2>${safe(categoryInfo.odiaTitle)}</h2><p>${safe(categoryInfo.title)}</p></div>
@@ -2750,6 +2872,144 @@ async function searchProfiles() {
    17. ADMIN MEDIA PUBLISHING
    ========================================================= */
 
+async function loadAdminMedia() {
+    const list = $('#adminMediaList');
+    const status = $('#adminMediaStatus');
+    if (!list || user.role !== 'admin') return;
+    try {
+        const items = await api('/admin/posts');
+        window.__ruiksAdminMedia = Array.isArray(items) ? items : [];
+        renderAdminMediaList();
+        if (status) status.textContent = `${window.__ruiksAdminMedia.length} published item(s).`;
+    } catch (error) {
+        if (status) status.textContent = error.message;
+    }
+}
+
+function renderAdminMediaList() {
+    const list = $('#adminMediaList');
+    if (!list) return;
+    const query = String($('#adminMediaSearch')?.value || '').trim().toLowerCase();
+    const filter = $('#adminMediaFilter')?.value || 'all';
+    const items = (window.__ruiksAdminMedia || []).filter(item =>
+        (filter === 'all' || item.kind === filter) &&
+        (`${item.title || ''} ${item.body || ''} ${item.category || ''}`.toLowerCase().includes(query))
+    );
+    if (!items.length) {
+        list.innerHTML = '<div class="panel">No matching media items found.</div>';
+        return;
+    }
+    list.innerHTML = items.map(item => `
+        <article class="admin-managed-media-card">
+            <div class="admin-managed-media-preview">
+                ${item.media_url && item.kind === 'photo' ? `<img src="${safe(item.media_url)}" alt="${safe(item.title)}">` : item.media_url && item.kind === 'video' ? '<span>▶ VIDEO</span>' : item.kind === 'pdf' ? '<span>▤ PDF</span>' : '<span>▤ NOTICE</span>'}
+            </div>
+            <form class="admin-managed-media-form" data-id="${Number(item.id)}">
+                <div class="admin-managed-media-meta"><b>${safe(String(item.kind || '').toUpperCase())}</b><small> #${Number(item.id)} · ${safe(item.category || 'Uncategorised')} · ${Number(item.views || 0).toLocaleString()} views</small></div>
+                <label>Title<input class="input" name="title" maxlength="200" value="${safe(item.title || '')}" required></label>
+                <label>Description / notice content<textarea class="input" name="body" maxlength="5000" rows="3">${safe(item.body || '')}</textarea></label>
+                <label>Category<input class="input" name="category" maxlength="80" value="${safe(item.category || '')}"></label>
+                <label>Replace file (optional)<input class="input" type="file" name="file" accept="${item.kind === 'photo' ? 'image/*' : item.kind === 'video' ? 'video/*' : item.kind === 'pdf' ? '.pdf,application/pdf' : 'image/*,video/*,.pdf'}"></label>
+                <div class="admin-managed-media-actions"><button class="action" type="submit">Save changes</button><button class="action danger-action" type="button" data-action="deleteManagedMedia" data-id="${Number(item.id)}">Delete</button>${item.media_url ? `<a class="download-link" href="${safe(item.media_url)}" target="_blank" rel="noopener">View current file</a>` : ''}</div>
+            </form>
+        </article>`).join('');
+}
+
+async function saveManagedMedia(event) {
+    event.preventDefault();
+    const form = event.target;
+    const id = Number(form.dataset.id);
+    const button = form.querySelector('button[type="submit"]');
+    if (!id) return;
+    if (button) { button.disabled = true; button.textContent = 'Saving…'; }
+    try {
+        const payload = new FormData(form);
+        await api(`/admin/posts/${id}`, { method: 'PUT', body: payload });
+        const status = $('#adminMediaStatus');
+        if (status) status.textContent = `Media item #${id} updated.`;
+        await loadAdminMedia();
+    } catch (error) {
+        alert(error.message);
+    } finally {
+        if (button) { button.disabled = false; button.textContent = 'Save changes'; }
+    }
+}
+
+async function deleteManagedMedia(id) {
+    const item = (window.__ruiksAdminMedia || []).find(entry => Number(entry.id) === id);
+    if (!item || !confirm(`Delete “${item.title}” from the portal? This cannot be undone.`)) return;
+    try {
+        await api(`/admin/posts/${id}`, { method: 'DELETE' });
+        await loadAdminMedia();
+        const status = $('#adminMediaStatus');
+        if (status) status.textContent = `“${item.title}” was deleted from the portal.`;
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+async function loadAdminExams() {
+    const host = $('#adminExamList'), status = $('#adminExamStatus');
+    if (!host || user.role !== 'admin') return;
+    try {
+        window.__ruiksAdminExams = await api('/admin/exams');
+        renderAdminExamList();
+        if (status) status.textContent = `${window.__ruiksAdminExams.length} examination(s).`;
+    } catch (error) { if (status) status.textContent = error.message; }
+}
+
+function toLocalDateTime(value) {
+    const date = new Date(value);
+    if (!Number.isFinite(date.getTime())) return '';
+    const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+    return local.toISOString().slice(0, 16);
+}
+
+function renderAdminExamList() {
+    const host = $('#adminExamList'); if (!host) return;
+    const exams = window.__ruiksAdminExams || [];
+    if (!exams.length) { host.innerHTML = '<div class="panel">No examinations found.</div>'; return; }
+    host.innerHTML = exams.map(exam => {
+        const locked = Number(exam.attempts) > 0;
+        const questions = JSON.stringify(exam.questions || [], null, 2);
+        return `<article class="admin-managed-exam-card">
+            <div class="admin-managed-exam-heading"><div><b>${safe(exam.title)}</b><small>#${Number(exam.id)} · ${safe(exam.status)} · ${Number(exam.question_count)} MCQs · ${Number(exam.attempts)} student attempts</small></div><button class="action danger-action" type="button" data-action="deleteManagedExam" data-id="${Number(exam.id)}" ${locked ? 'disabled title="Cannot delete an exam with student attempts"' : ''}>Delete exam</button></div>
+            <form class="admin-managed-exam-form" data-id="${Number(exam.id)}">
+                <label>Exam title<input class="input" name="title" maxlength="200" value="${safe(exam.title)}" required ${locked ? 'disabled' : ''}></label>
+                <label>Instructions<textarea class="input" name="instructions" rows="2" ${locked ? 'disabled' : ''}>${safe(exam.instructions || '')}</textarea></label>
+                <div class="admin-exam-fields"><label>Start<input class="input" type="datetime-local" name="startsAt" value="${toLocalDateTime(exam.starts_at)}" required ${locked ? 'disabled' : ''}></label><label>End<input class="input" type="datetime-local" name="endsAt" value="${toLocalDateTime(exam.ends_at)}" required ${locked ? 'disabled' : ''}></label><label>Duration (minutes)<input class="input" type="number" min="1" max="600" name="durationMinutes" value="${Number(exam.duration_minutes)}" required ${locked ? 'disabled' : ''}></label><label>Correct marks<input class="input" type="number" step="0.25" name="marksCorrect" value="${Number(exam.marks_correct)}" required ${locked ? 'disabled' : ''}></label><label>Wrong marks<input class="input" type="number" step="0.25" name="marksWrong" value="${Number(exam.marks_wrong)}" required ${locked ? 'disabled' : ''}></label><label>Status<select class="input" name="status" ${locked ? 'disabled' : ''}><option value="draft" ${exam.status==='draft'?'selected':''}>Draft</option><option value="published" ${exam.status==='published'?'selected':''}>Published</option><option value="closed" ${exam.status==='closed'?'selected':''}>Closed</option></select></label></div>
+                <label>MCQ questions (JSON)<textarea class="input" name="questions" rows="9" spellcheck="false" ${locked ? 'disabled' : ''}>${safe(questions)}</textarea></label>
+                <small>Each question needs: question, A, B, C, D, answer (A/B/C/D).</small>
+                ${locked ? '<p class="form-hint">This exam has student attempts. Editing and deletion are disabled to protect submitted answers and results.</p>' : '<button class="action" type="submit">Save exam changes</button>'}
+            </form>
+        </article>`;
+    }).join('');
+}
+
+async function saveManagedExam(event) {
+    event.preventDefault(); const form = event.target, id = Number(form.dataset.id);
+    const data = new FormData(form); const status = $('#adminExamStatus');
+    let questions;
+    try { questions = JSON.parse(String(data.get('questions') || '')); }
+    catch { if (status) status.textContent = 'Questions must be valid JSON.'; return; }
+    const startsAt = new Date(String(data.get('startsAt'))), endsAt = new Date(String(data.get('endsAt')));
+    if (!Number.isFinite(startsAt.getTime()) || !Number.isFinite(endsAt.getTime())) { if (status) status.textContent = 'Enter valid exam dates.'; return; }
+    const button = form.querySelector('button[type="submit"]'); if (button) { button.disabled = true; button.textContent = 'Saving…'; }
+    try {
+        await api(`/admin/exams/${id}`, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ title:data.get('title'), instructions:data.get('instructions'), startsAt:startsAt.toISOString(), endsAt:endsAt.toISOString(), durationMinutes:Number(data.get('durationMinutes')), marksCorrect:Number(data.get('marksCorrect')), marksWrong:Number(data.get('marksWrong')), status:data.get('status'), questions }) });
+        if (status) status.textContent = `Exam #${id} updated.`; await loadAdminExams();
+    } catch (error) { if (status) status.textContent = error.message; }
+    finally { if (button) { button.disabled = false; button.textContent = 'Save exam changes'; } }
+}
+
+async function deleteManagedExam(id) {
+    const exam = (window.__ruiksAdminExams || []).find(item => Number(item.id) === id);
+    if (!exam || Number(exam.attempts) > 0) return;
+    if (!confirm(`Delete examination “${exam.title}”? Its questions will also be deleted. This cannot be undone.`)) return;
+    try { await api(`/admin/exams/${id}`, { method:'DELETE' }); await loadAdminExams(); const status=$('#adminExamStatus'); if(status) status.textContent=`Exam “${exam.title}” deleted.`; }
+    catch (error) { const status=$('#adminExamStatus'); if(status) status.textContent=error.message; }
+}
+
 async function publish(event) {
     event.preventDefault();
 
@@ -2821,6 +3081,63 @@ async function publish(event) {
     }
 }
 
+// A random browser token lets anonymous visitors contribute one unique view per post.
+// Signed-in users are deduplicated by account on the server instead.
+function getPostViewVisitorKey() {
+    const keyName = 'ruiks_post_view_visitor';
+    try {
+        let key = localStorage.getItem(keyName);
+        if (!key || !/^[a-f0-9]{32,128}$/i.test(key)) {
+            const bytes = new Uint8Array(24);
+            if (window.crypto && window.crypto.getRandomValues) {
+                window.crypto.getRandomValues(bytes);
+                key = Array.from(bytes, value => value.toString(16).padStart(2, '0')).join('');
+            } else {
+                key = (Date.now().toString(16) + Math.random().toString(16).slice(2)).padEnd(48, '0').slice(0, 48);
+            }
+            localStorage.setItem(keyName, key);
+        }
+        return key;
+    } catch (_) {
+        if (!window.__ruiksSessionViewKey) {
+            window.__ruiksSessionViewKey = (Date.now().toString(16) + Math.random().toString(16).slice(2)).padEnd(48, '0').slice(0, 48);
+        }
+        return window.__ruiksSessionViewKey;
+    }
+}
+
+function observePostViews(container) {
+    if (!container) return;
+    if (window.__ruiksPostViewObserver) window.__ruiksPostViewObserver.disconnect();
+    const cards = container.querySelectorAll('[data-post-view-id]');
+    if (!cards.length || !('IntersectionObserver' in window)) return;
+
+    const visitorKey = getPostViewVisitorKey();
+    const sent = new Set();
+    window.__ruiksPostViewObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting || entry.intersectionRatio < 0.5) continue;
+            const card = entry.target;
+            const id = Number(card.dataset.postViewId);
+            if (!Number.isSafeInteger(id) || id < 1 || sent.has(id)) continue;
+            sent.add(id);
+            window.__ruiksPostViewObserver.unobserve(card);
+            api(`/posts/${id}/view`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ visitorKey })
+            }).then(result => {
+                const meta = card.querySelector('.youtube-home-meta');
+                if (meta && result && Number.isFinite(Number(result.views))) {
+                    meta.textContent = meta.textContent.replace(/\b[\d,]+\s+views\b/i, `${Number(result.views).toLocaleString()} views`);
+                }
+            }).catch(error => console.warn('Could not record post view:', error.message));
+        }
+    }, { threshold: [0.5] });
+
+    cards.forEach(card => window.__ruiksPostViewObserver.observe(card));
+}
+
 /* =========================================================
    18. STUDENT MEDIA FEED
    ========================================================= */
@@ -2851,12 +3168,12 @@ async function feed(kind, silent = false) {
             return;
         }
 
-        const visiblePosts = kind === 'all' ? posts.filter(post => post.kind !== 'notice') : posts;
+        const visiblePosts = kind === 'all' ? posts.filter(post => !['notice', 'photo', 'pdf'].includes(post.kind)) : posts;
         window.__ruiksVideoPosts = visiblePosts.filter(post => post.kind === 'video');
         if (kind === 'notice') window.__ruiksNoticePosts = visiblePosts;
         content.innerHTML = visiblePosts.map(post => {
             const id = Number(post.id);
-            const mediaUrl = safe(post.media_url || '');
+            const mediaUrl = safe(['pdf', 'notice'].includes(post.kind) ? inlinePdfUrl(post.media_url || '') : (post.media_url || ''));
             let media = '';
 
             if (post.media_url && post.kind === 'video') {
@@ -2871,14 +3188,20 @@ async function feed(kind, silent = false) {
                         download target="_blank" rel="noopener">Download photo</a>
                 `;
             } else if (post.media_url && ['notice', 'pdf'].includes(post.kind)) {
-                const looksLikeImage = /\/(image)\/upload\//i.test(post.media_url) || /\.(jpe?g|png|webp|gif)(?:[?#]|$)/i.test(post.media_url);
-                media = looksLikeImage
-                    ? `<img class="notice-photo" src="${mediaUrl}" alt="${safe(post.title)} notice" loading="lazy">`
-                    : `<div class="notice-document-preview"><div class="notice-document-icon">▤</div><b>${safe(post.title)}</b><span>Open this notice to read the complete document</span></div>`;
+                const looksLikeImage = /\/(image)\/upload\//i.test(post.media_url) && /\.(jpe?g|png|webp|gif)(?:[?#]|$)/i.test(post.media_url);
+                const looksLikePdf = post.kind === 'pdf' || /\.pdf(?:[?#]|$)/i.test(post.media_url);
+                if (looksLikeImage) {
+                    media = `<img class="notice-photo" src="${mediaUrl}" alt="${safe(post.title)} notice" loading="lazy">`;
+                } else if (looksLikePdf) {
+                    const previewUrl = safe(pdfPreviewUrl(post.media_url));
+                    media = `<div class="notice-pdf-preview"><img class="notice-pdf-thumbnail" src="${previewUrl}" alt="First page preview of ${safe(post.title)}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="notice-pdf-fallback" hidden><span class="notice-pdf-fallback-icon">PDF</span><b>${safe(post.title)}</b><span>Preview unavailable · Open to read the PDF</span></div><span class="notice-pdf-label">PDF</span></div>`;
+                } else {
+                    media = `<div class="notice-document-preview"><div class="notice-document-icon">▤</div><b>${safe(post.title)}</b><span>Open this notice to read the complete document</span></div>`;
+                }
             }
 
             return `
-                <article class="feed youtube-home-card ${post.kind === 'video' ? 'video-click-card' : ''} ${post.kind === 'notice' ? 'notice-click-card' : ''}" data-category="${safe(post.category || 'Other')}" ${post.kind === 'video' ? `data-action="watchVideo" data-id="${id}" role="button" tabindex="0" aria-label="Watch ${safe(post.title)}"` : post.kind === 'notice' ? `data-action="noticeDetail" data-id="${id}" role="button" tabindex="0" aria-label="Read ${safe(post.title)}"` : ''}>
+                <article class="feed youtube-home-card ${post.kind === 'video' ? 'video-click-card' : ''} ${kind === 'notice' ? 'notice-click-card' : ''}" data-category="${safe(post.category || 'Other')}" data-post-view-id="${id}" ${post.kind === 'video' ? `data-action="watchVideo" data-id="${id}" role="button" tabindex="0" aria-label="Watch ${safe(post.title)}"` : kind === 'notice' ? `data-action="noticeDetail" data-id="${id}" role="button" tabindex="0" aria-label="Read ${safe(post.title)}"` : ''}>
                     <div class="youtube-home-thumbnail ${post.media_url ? '' : 'youtube-no-media'}">
                         ${media || `<div class="youtube-text-preview"><span class="youtube-preview-icon">▤</span><span>${safe(post.category || 'Ravenshaw Update')}</span></div>`}
                     </div>
@@ -2903,6 +3226,8 @@ async function feed(kind, silent = false) {
                 </article>
             `;
         }).join('');
+
+        observePostViews(content);
 
         if (kind === 'video') {
             content.insertAdjacentHTML(
@@ -3499,6 +3824,41 @@ function initializeHomepageSlides() {
 /* =========================================================
    SAFE HTML OUTPUT
    ========================================================= */
+
+function pdfPreviewUrl(value) {
+    const raw = String(value || '').trim();
+    if (!raw) return '';
+    try {
+        const parsed = new URL(raw, window.location.origin);
+        // Cloudinary can render page 1 of a PDF as a JPEG thumbnail. Keep the
+        // original PDF URL untouched for opening/downloading the actual file.
+        if (/res\.cloudinary\.com$/i.test(parsed.hostname) && /\/image\/upload\//i.test(parsed.pathname) && /\.pdf$/i.test(parsed.pathname)) {
+            parsed.pathname = parsed.pathname.replace(/\/image\/upload\//i, '/image/upload/f_jpg,pg_1,w_1000/');
+            parsed.hash = '';
+            return parsed.href;
+        }
+        return '';
+    } catch (_) {
+        return '';
+    }
+}
+
+function inlinePdfUrl(value) {
+    const raw = String(value || '').trim();
+    if (!raw) return '';
+    try {
+        const parsed = new URL(raw, window.location.origin);
+        // Cloudinary rejects fl_inline as a transformation. Remove it whether
+        // it appears as its own path segment or in a comma-separated transform.
+        parsed.pathname = parsed.pathname
+            .replace(/\/fl_inline(?=\/|,)/ig, '')
+            .replace(/(^|\/)fl_inline(,|\/)/ig, '$1');
+        parsed.hash = 'toolbar=1&navpanes=0&view=FitH';
+        return parsed.href;
+    } catch (_) {
+        return raw.replace(/\/fl_inline(?=\/|,)/ig, '').replace(/(^|\/)fl_inline(,|\/)/ig, '$1');
+    }
+}
 
 function safe(value) {
     return String(value ?? '').replace(
